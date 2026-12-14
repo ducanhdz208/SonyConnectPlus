@@ -13,7 +13,7 @@ body:
     id: platform
     attributes:
       label: OS and SonyBridge version
-      placeholder: e.g. macOS 27.1, SonyBridge 0.4.0 (Homebrew / zip / built from source)
+      placeholder: e.g. macOS 27.1, SonyBridge 1.0 (built from source, commit abc1234)
     validations:
       required: true
   - type: textarea
@@ -31,5 +31,5 @@ body:
     id: logs
     attributes:
       label: Logs (optional)
-      description: Error text from the app, or protocol hex dumps from a build with the SHC_DEBUG_PROTOCOL flag (see CONTRIBUTING.md).
+      description: Error text from the app, or the hex log from Copy Diagnostics in the Devices card.
       render: text

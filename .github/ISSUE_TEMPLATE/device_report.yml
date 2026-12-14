@@ -23,7 +23,7 @@ body:
     id: platform
     attributes:
       label: OS and SonyBridge version
-      placeholder: e.g. macOS 27.1, SonyBridge 0.4.0 (Homebrew)
+      placeholder: e.g. macOS 27.1, SonyBridge 1.0 (built from source)
     validations:
       required: true
   - type: checkboxes

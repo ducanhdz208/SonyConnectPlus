@@ -43,7 +43,7 @@ enum V1 {
 }
 
 /// Second-generation protocol, command table 1. Layouts from GadgetBridge's SonyProtocolImplV2, checked on
-/// hardware as noted in the old C++ client (Client/Constants.h on main).
+/// hardware as noted in the C++ client this was ported from (Client/Constants.h in the upstream repo).
 enum V2 {
     static let initRequest: UInt8 = 0x00
     static let initReply: UInt8 = 0x01

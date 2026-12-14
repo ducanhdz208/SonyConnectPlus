@@ -1,7 +1,8 @@
 # SonyBridge for macOS (Swift)
 
 A macOS-only rewrite of SonyBridge in Swift, with Liquid Glass throughout. It needs macOS 26 or later and
-Xcode 26 or later. The older cross-platform C++ client is still in `../Client` for reference.
+Xcode 26 or later. The cross-platform C++ client it was ported from is in the
+[upstream repo](https://github.com/AmitRajput-Dev/SonyBridge).
 
 ## Layout
 

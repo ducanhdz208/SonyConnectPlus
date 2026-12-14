@@ -55,12 +55,19 @@ struct StatusChips: View {
                 if let codec = store.capabilities.codec {
                     chip(codec, symbol: "waveform")
                 }
-                if store.isDemo, !compact {
+                if store.isDemo, !compact, !Self.hideDemoBadge {
                     chip("Demo", symbol: "sparkles")
                 }
             }
         }
     }
+
+    #if DEBUG
+    /// `-demoNoBadge`, for README screenshots.
+    private static let hideDemoBadge = ProcessInfo.processInfo.arguments.contains("-demoNoBadge")
+    #else
+    private static let hideDemoBadge = false
+    #endif
 
     private func budText(_ side: String, _ level: Int?) -> String {
         level.map { "\(side) \($0)%" } ?? "\(side) in case"

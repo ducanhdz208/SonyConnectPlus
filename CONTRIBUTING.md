@@ -14,38 +14,36 @@ taking one so nobody duplicates the work.
 - **Report your headphones.** Open a [device report](https://github.com/AmitRajput-Dev/SonyBridge/issues/new?template=device_report.yml)
   saying which features work on your model and firmware. This is how the supported-devices table gets filled in.
 - **Report a bug** with the [bug template](https://github.com/AmitRajput-Dev/SonyBridge/issues/new?template=bug_report.yml).
-- **Fix or add support for your model.** Most model quirks are a few bytes in `Client/Headphones.cpp`.
-- **Docs and packaging**: troubleshooting notes, Linux/Windows packages.
+- **Fix or add support for your model.** Most model quirks are a few bytes in `App/SonyKit/Sources/SonyKit/Headphones.swift`.
+- **Docs and packaging**: troubleshooting notes, release packaging.
 
 ## Building
 
-```sh
-git clone --recurse-submodules https://github.com/AmitRajput-Dev/SonyBridge.git
-```
+You need macOS 26 or later and Xcode 26 or later.
 
-- **macOS app:** open `Client/macos/SonyHeadphonesClient.xcodeproj` in Xcode and run.
-- **Windows / Linux:** CMake from `Client/`; see *Build from source* in the README. If CMake can't find
-  `imgui/imgui.cpp`, run `git submodule update --init --recursive`.
+- **The app:** open `App/SonyBridge.xcodeproj` in Xcode and run. The **Try the Demo** button (or the `-demo`
+  launch argument) runs it against a simulated WH-1000XM5, so UI work doesn't need headphones.
+- **Install your build:** `App/install.sh` builds a Release copy, signs it and puts it in `/Applications`.
 
 ## Layout
 
 | Path | What lives there |
 |------|------------------|
-| `Client/Headphones.cpp`, `CommandSerializer.cpp`, `BluetoothWrapper.cpp` | Protocol core (C++20), shared by every platform |
-| `Client/macos/` | macOS connector, Objective-C++ bridge, SwiftUI app (themes, menu-bar panel) |
-| `Client/windows/`, `Client/linux/`, `CrossPlatformGUI.cpp` | Windows/Linux connectors and the Dear ImGui UI |
-| `Client/tests/` | Offline protocol tests (no headphones needed) |
+| `App/SonyKit/Sources/SonyKit/` | Swift package: framing (`Frame.swift`), command exchange (`Session.swift`), every headset read and write (`Headphones.swift`), the RFCOMM link (`Bluetooth.swift`) and the simulated headset (`Simulator.swift`) |
+| `App/SonyKit/Tests/` | Offline protocol tests and golden fixtures (no headphones needed) |
+| `App/SonyBridge/` | The SwiftUI app: window, menu-bar panel, Liquid Glass views |
 
 ## Tests
 
-The protocol tests run against fake headsets, so you don't need hardware:
+The protocol tests run against scripted fake headsets, so you don't need hardware:
 
 ```sh
-sh Client/tests/run-macos.sh
+cd App/SonyKit && swift test
 ```
 
 Add a test when you change how a command is built or a reply is parsed, ideally with bytes captured from
-a real device.
+a real device. `ScriptedTransport` in `Simulator.swift` makes a fake headset from a closure that maps each
+request to its reply.
 
 ## The one protocol rule
 
@@ -53,8 +51,9 @@ Sony has two protocol generations, and **the same opcode can mean different thin
 example: `0x22` reads the battery on newer (v2) headsets but **powers off** older (v1) ones like the
 WH-1000XM4. So:
 
-- Choose commands by `getProtocolVersion()`, never by guessing.
-- Only send a SET for a feature after the headset has answered its GET (see `probeCapabilities()`).
+- Choose commands by `protocolVersion`, never by guessing.
+- Only send a SET for a feature after the headset has answered its GET. `SonyHeadphones` refuses
+  unconfirmed writes; keep it that way (see `probeCapabilities()`).
 - Never send writes on connect or from a poll unless they're already proven safe on that generation.
 
 If you're not sure a byte sequence is safe on a model you can't test, say so in the PR. That's fine.
@@ -63,9 +62,8 @@ If you're not sure a byte sequence is safe on a model you can't test, say so in 
 
 - Keep PRs small and focused; separate fixes from new features.
 - Say **which headphones and firmware you tested on** (or that you couldn't), and include protocol hex dumps
-  for new commands (build with the `SHC_DEBUG_PROTOCOL` preprocessor flag, e.g. `GCC_PREPROCESSOR_DEFINITIONS='$(inherited) SHC_DEBUG_PROTOCOL=1'`,
-  and the macOS connector prints every frame sent and received).
-- CI builds macOS, Windows and Linux on every PR.
+  for new commands. **Copy Diagnostics** in the Devices card copies the multipoint exchanges as hex.
+- CI runs the protocol tests and builds the app on every push and PR.
 
 Your name stays on your commits: PRs are merged, not squashed, and authorship is kept when commits are
 picked from a larger PR.

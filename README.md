@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/banner.svg" alt="Sony Connect+" width="100%">
+<img src="docs/sony-connect-plus-banner.svg" alt="Sony Connect+" width="100%">
 
 <br/>
 

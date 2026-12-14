@@ -1,6 +1,6 @@
-# SonyBridge for macOS (Swift)
+# Sony Connect+ for macOS (Swift)
 
-A macOS-only rewrite of SonyBridge in Swift, with Liquid Glass throughout. It needs macOS 26 or later and
+Sony Connect+ is a macOS-only rewrite of SonyBridge in Swift, with Liquid Glass throughout. It needs macOS 26 or later and
 Xcode 26 or later. The cross-platform C++ client it was ported from is in the
 [upstream repo](https://github.com/AmitRajput-Dev/SonyBridge).
 
@@ -20,7 +20,7 @@ open App/SonyBridge.xcodeproj
 
 Then press ⌘R. On the first connection, macOS asks for Bluetooth permission.
 
-Quit any other SonyBridge first. Only one app at a time can hold the headphones' control channel.
+Quit any other copy of the app (or the old SonyBridge) first. Only one app at a time can hold the headphones' control channel.
 
 ### Install
 
@@ -28,7 +28,7 @@ Quit any other SonyBridge first. Only one app at a time can hold the headphones'
 App/install.sh
 ```
 
-This builds a Release app, signs it, puts it in `/Applications/SonyBridge.app` and opens it.
+This builds a Release app, signs it, puts it in `/Applications/Sony Connect+.app` and opens it.
 
 It signs with a local identity from your login keychain when one exists, so macOS keeps the Bluetooth permission
 across reinstalls. It checks `$SIGN_IDENTITY` first, then "SonyBridge Local Signing", then "Notchy Pro Local

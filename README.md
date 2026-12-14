@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/banner.svg" alt="SonyBridge" width="100%">
+<img src="docs/banner.svg" alt="Sony Connect+" width="100%">
 
 <br/>
 
@@ -24,7 +24,7 @@
 
 <br/>
 
-<img src="docs/screenshots/light.png" width="300" alt="SonyBridge in Ambient mode, light appearance"> &nbsp; <img src="docs/screenshots/dark.png" width="300" alt="SonyBridge in Noise Canceling mode, dark appearance">
+<img src="docs/screenshots/light.png" width="300" alt="Sony Connect+ in Ambient mode, light appearance"> &nbsp; <img src="docs/screenshots/dark.png" width="300" alt="Sony Connect+ in Noise Canceling mode, dark appearance">
 
 <sub>Liquid Glass over a colour field that follows the noise mode, in light and dark.</sub>
 
@@ -35,13 +35,13 @@
 ## Why
 
 Sony locks headphone settings behind their mobile-only *Sound Connect* app. If you live on a laptop,
-you're stuck. SonyBridge talks to the headphones directly over Bluetooth RFCOMM using Sony's
+you're stuck. Sony Connect+ talks to the headphones directly over Bluetooth RFCOMM using Sony's
 reverse-engineered binary protocol — no phone required.
 
 The original [SonyHeadphonesClient](https://github.com/Plutoberth/SonyHeadphonesClient) only spoke Sony's
 **first-generation** protocol, so newer headsets (WH-CH720N, XM4/XM5, WF-series, LinkBuds…) just timed
-out on connect. SonyBridge adds full **second-generation ("v2") protocol** support. This fork rewrites it
-as a **macOS-only native Swift app**: the protocol, the Bluetooth link and the UI are all Swift, with no C++
+out on connect. [SonyBridge](https://github.com/AmitRajput-Dev/SonyBridge) added full **second-generation ("v2") protocol**
+support, and Sony Connect+ rewrites it as a **macOS-only native Swift app**: the protocol, the Bluetooth link and the UI are all Swift, with no C++
 core or bridge. The cross-platform C++ version (macOS, Windows, Linux) lives on in the
 [upstream repo](https://github.com/AmitRajput-Dev/SonyBridge).
 
@@ -91,7 +91,7 @@ SonyConnectPlus/App/install.sh
 The script builds a Release app, signs it, installs it to `/Applications/Sony Connect+.app` and opens it. See
 [App/README.md](App/README.md) for signing, demo mode and tests.
 
-> 💡 **Connect your headphones in Bluetooth settings first**, then open SonyBridge: it connects to a connected Sony
+> 💡 **Connect your headphones in Bluetooth settings first**, then open Sony Connect+: it connects to a connected Sony
 > headset by itself. Keep audio playing — Sony headsets drop the control link when idle to save power.
 
 ## 🎧 Supported headphones
@@ -133,7 +133,7 @@ Two protocol generations exist, distinguished by their SDP service UUID:
 - **v1** — `96CC203E-…` — WH-1000XM3 and older
 - **v2** — `956C7B26-…` — WH-CH720N, Sony ULT WEAR, XM4/XM5, WF-series, LinkBuds…
 
-SonyBridge (`App/SonyKit`) tries v1 first, falls back to v2, and remembers which succeeded. The v2 path adds the mandatory
+Sony Connect+ (`App/SonyKit`) tries v1 first, falls back to v2, and remembers which succeeded. The v2 path adds the mandatory
 init handshake and per-frame host-ACK the newer devices require, plus battery, EQ and DSEE inquiry commands.
 Protocol byte layouts were cross-referenced against
 [**GadgetBridge**](https://codeberg.org/Freeyourgadget/Gadgetbridge)'s Sony implementation.
@@ -150,7 +150,7 @@ Start with **[CONTRIBUTING.md](CONTRIBUTING.md)** (build, tests, and the one pro
 
 ## 🙏 Credits
 
-SonyBridge builds directly on the work of:
+Sony Connect+ builds directly on the work of:
 
 - [**SonyBridge**](https://github.com/AmitRajput-Dev/SonyBridge) by AmitRajput-Dev — the C++ client this Swift app was ported from, with its v2 protocol work, hardware notes and test fixtures
 - [**SonyHeadphonesClient**](https://github.com/Plutoberth/SonyHeadphonesClient) by Plutoberth, Mr-M33533K5 &amp; contributors — the original cross-platform client and protocol foundation
@@ -165,7 +165,7 @@ SonyBridge builds directly on the work of:
 
 ## ❤️ Support
 
-If SonyBridge is useful to you, consider supporting it — it keeps the reverse-engineering going:
+If Sony Connect+ is useful to you, consider supporting the author of SonyBridge, which it is built on — it keeps the reverse-engineering going:
 
 - 🌍 [**GitHub Sponsors**](https://github.com/sponsors/AmitRajput-Dev) — worldwide (cards, one-off or monthly)
 - 🇮🇳 [**Razorpay / UPI**](https://razorpay.me/@amitpratapsingrajput) — for supporters in India

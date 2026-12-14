@@ -8,7 +8,7 @@
 
 <br/>
 
-[![Build](https://github.com/ducanhdz208/SonyBridge/actions/workflows/macos.yml/badge.svg)](https://github.com/ducanhdz208/SonyBridge/actions/workflows/macos.yml)
+[![Build](https://github.com/ducanhdz208/SonyConnectPlus/actions/workflows/macos.yml/badge.svg)](https://github.com/ducanhdz208/SonyConnectPlus/actions/workflows/macos.yml)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 ![Platform](https://img.shields.io/badge/platform-macOS%2026%2B-blue)
 ![Swift](https://img.shields.io/badge/Swift-6-F05138?logo=swift&logoColor=white)
@@ -81,14 +81,14 @@ core or bridge. The cross-platform C++ version (macOS, Windows, Linux) lives on 
 
 ## 📥 Install
 
-SonyBridge is built from source: it needs **macOS 26 or later** and **Xcode 26 or later**.
+Sony Connect+ is built from source: it needs **macOS 26 or later** and **Xcode 26 or later**.
 
 ```sh
-git clone https://github.com/ducanhdz208/SonyBridge.git
-SonyBridge/App/install.sh
+git clone https://github.com/ducanhdz208/SonyConnectPlus.git
+SonyConnectPlus/App/install.sh
 ```
 
-The script builds a Release app, signs it, installs it to `/Applications/SonyBridge.app` and opens it. See
+The script builds a Release app, signs it, installs it to `/Applications/Sony Connect+.app` and opens it. See
 [App/README.md](App/README.md) for signing, demo mode and tests.
 
 > 💡 **Connect your headphones in Bluetooth settings first**, then open SonyBridge: it connects to a connected Sony

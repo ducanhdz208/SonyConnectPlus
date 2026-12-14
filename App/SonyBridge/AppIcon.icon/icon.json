@@ -1,0 +1,59 @@
+{
+    "fill": {
+        "linear-gradient": [
+            "srgb:1.00000,1.00000,1.00000,1.00000",
+            "srgb:0.97000,0.94000,0.96000,1.00000"
+        ]
+    },
+    "groups": [
+        {
+            "layers": [
+                {
+                    "glass": true,
+                    "image-name": "cupL.svg",
+                    "name": "cupL",
+                    "fill": {
+                        "linear-gradient": [
+                            "srgb:1.00000,0.62000,0.80000,1.00000",
+                            "srgb:1.00000,0.36000,0.64000,1.00000"
+                        ]
+                    }
+                },
+                {
+                    "glass": true,
+                    "image-name": "cupR.svg",
+                    "name": "cupR",
+                    "fill": {
+                        "linear-gradient": [
+                            "srgb:1.00000,0.62000,0.80000,1.00000",
+                            "srgb:1.00000,0.36000,0.64000,1.00000"
+                        ]
+                    }
+                },
+                {
+                    "glass": true,
+                    "image-name": "band.svg",
+                    "name": "band",
+                    "fill": {
+                        "linear-gradient": [
+                            "srgb:1.00000,0.62000,0.80000,1.00000",
+                            "srgb:1.00000,0.36000,0.64000,1.00000"
+                        ]
+                    }
+                }
+            ],
+            "shadow": {
+                "kind": "layer-color",
+                "opacity": 0.5
+            },
+            "translucency": {
+                "enabled": true,
+                "value": 0.15
+            },
+            "specular": true
+        }
+    ],
+    "supported-platforms": {
+        "squares": "shared"
+    }
+}

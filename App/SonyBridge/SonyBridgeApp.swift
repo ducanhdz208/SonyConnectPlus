@@ -8,7 +8,7 @@ struct SonyBridgeApp: App {
     @State private var launched = false
 
     var body: some Scene {
-        Window("SonyBridge", id: "main") {
+        Window("Sony Connect+", id: "main") {
             Group {
                 #if DEBUG
                 if ProcessInfo.processInfo.arguments.contains("-demoPanel") {
@@ -75,7 +75,7 @@ struct SonyBridgeApp: App {
         if value(after: "-demoAppearance", in: arguments) == "dark" { NSApp.appearance = NSAppearance(named: .darkAqua) }
         if value(after: "-demoAppearance", in: arguments) == "light" { NSApp.appearance = NSAppearance(named: .aqua) }
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
-            guard let window = NSApp.windows.first(where: { $0.title == "SonyBridge" }),
+            guard let window = NSApp.windows.first(where: { $0.title == "Sony Connect+" }),
                   let screen = NSScreen.main else { return }
             let frame = NSRect(x: screen.visibleFrame.minX + 80, y: screen.visibleFrame.maxY - size[1] - 40, width: size[0], height: size[1])
             window.setFrame(frame, display: true)

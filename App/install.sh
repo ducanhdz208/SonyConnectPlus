@@ -1,7 +1,7 @@
 #!/bin/zsh
-# Builds SonyBridge in Release, signs it, installs it to /Applications and opens it.
+# Builds Sony Connect+ in Release, signs it, installs it to /Applications and opens it.
 #
-# Signing: with a stable identity in the login keychain, macOS keeps SonyBridge's Bluetooth permission across
+# Signing: with a stable identity in the login keychain, macOS keeps the app's Bluetooth permission across
 # reinstalls; with Xcode's ad-hoc signature every build counts as a new app and asks again. The first of these
 # that exists is used: $SIGN_IDENTITY, "SonyBridge Local Signing", "Notchy Pro Local Signing". A self-signed
 # certificate is fine (codesign accepts it even though macOS marks it untrusted).
@@ -12,8 +12,10 @@ export DEVELOPER_DIR="${DEVELOPER_DIR:-/Applications/Xcode.app/Contents/Develope
 BUNDLE_ID="com.sonybridge.mac"
 # Build outside the repo: keeps it out of git, and some sandboxes can't lock the build database in place.
 BUILD_DIR="${BUILD_DIR:-${TMPDIR:-/tmp}/SonyBridge-build}"
-APP="$BUILD_DIR/Build/Products/Release/SonyBridge.app"
-TARGET="/Applications/SonyBridge.app"
+APP="$BUILD_DIR/Build/Products/Release/Sony Connect+.app"
+TARGET="/Applications/Sony Connect+.app"
+# Before the rename to Sony Connect+ the app was installed as SonyBridge.app.
+OLD_TARGET="/Applications/SonyBridge.app"
 
 echo "Building…"
 xcodebuild -project SonyBridge.xcodeproj -scheme SonyBridge -configuration Release -derivedDataPath "$BUILD_DIR" \
@@ -35,9 +37,14 @@ fi
 codesign --verify --deep --strict "$APP"
 
 # Quit the running copy, then replace it. Never remove a different app that happens to sit at that path.
-if pgrep -x SonyBridge >/dev/null; then
+running() { pgrep -x 'Sony Connect\+' >/dev/null || pgrep -x SonyBridge >/dev/null; }
+if running; then
   osascript -e "tell application id \"$BUNDLE_ID\" to quit" >/dev/null 2>&1 || true
-  for _ in {1..50}; do pgrep -x SonyBridge >/dev/null || break; sleep 0.1; done
+  for _ in {1..50}; do running || break; sleep 0.1; done
+fi
+# Remove the copy installed under the old name, but only if it is this app.
+if [[ -e "$OLD_TARGET" ]] && [[ "$(/usr/libexec/PlistBuddy -c "Print :CFBundleIdentifier" "$OLD_TARGET/Contents/Info.plist" 2>/dev/null)" == "$BUNDLE_ID" ]]; then
+  rm -rf "$OLD_TARGET"
 fi
 if [[ -e "$TARGET" ]]; then
   existing=$(/usr/libexec/PlistBuddy -c "Print :CFBundleIdentifier" "$TARGET/Contents/Info.plist" 2>/dev/null || true)

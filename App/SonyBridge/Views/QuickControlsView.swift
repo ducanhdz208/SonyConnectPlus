@@ -134,7 +134,7 @@ struct QuickControlsView: View {
 
     private var footer: some View {
         HStack {
-            Button("Open SonyBridge", action: showWindow)
+            Button("Open Sony Connect+", action: showWindow)
             Spacer()
             Button("Quit") { NSApp.terminate(nil) }
                 .foregroundStyle(.secondary)
@@ -168,13 +168,13 @@ struct MenuBarLabel: View {
     }
 
     private var help: String {
-        guard let device = store.playbackDevice else { return store.isConnected ? store.deviceName : "SonyBridge" }
+        guard let device = store.playbackDevice else { return store.isConnected ? store.deviceName : "Sony Connect+" }
         return "Playing on \(device.displayName)" + (store.multipoint.playbackPinned == true ? " (fixed)" : "")
     }
 
     /// One template image, so the menu bar tints it like any other item.
     static func icon(base: String, accessory: String?) -> NSImage {
-        let baseImage = NSImage(systemSymbolName: base, accessibilityDescription: "SonyBridge")?
+        let baseImage = NSImage(systemSymbolName: base, accessibilityDescription: "Sony Connect+")?
             .withSymbolConfiguration(.init(pointSize: 14, weight: .regular)) ?? NSImage()
         guard let accessory, let accessoryImage = NSImage(systemSymbolName: accessory, accessibilityDescription: nil)?
             .withSymbolConfiguration(.init(pointSize: 11, weight: .regular)) else {

@@ -151,7 +151,7 @@ struct InfoPopover: View {
                     .controlSize(.small)
                     .padding(.bottom, 8)
             }
-            Text("SonyBridge · not affiliated with Sony")
+            Text("Sony Connect+ · not affiliated with Sony")
                 .font(.system(size: 10))
                 .foregroundStyle(.tertiary)
         }

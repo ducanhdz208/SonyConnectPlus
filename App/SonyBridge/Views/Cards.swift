@@ -77,7 +77,7 @@ struct SettingsCard: View {
             if let speakToChat = store.capabilities.speakToChat {
                 SettingToggle(title: "Speak-to-Chat", subtitle: "Pause music when you talk",
                               isOn: speakToChat) { store.setSpeakToChat($0) }
-                Toggle("Turn off whenever SonyBridge connects", isOn: $store.keepSpeakToChatOff)
+                Toggle("Turn off whenever Sony Connect+ connects", isOn: $store.keepSpeakToChatOff)
                     .toggleStyle(.checkbox)
                     .font(.system(size: 11))
                     .foregroundStyle(.secondary)

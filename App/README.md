@@ -21,6 +21,19 @@ Then press ⌘R. On the first connection, macOS asks for Bluetooth permission.
 
 Quit any other SonyBridge first. Only one app at a time can hold the headphones' control channel.
 
+### Install
+
+```sh
+App/install.sh
+```
+
+This builds a Release app, signs it, puts it in `/Applications/SonyBridge.app` and opens it.
+
+It signs with a local identity from your login keychain when one exists, so macOS keeps the Bluetooth permission
+across reinstalls. It checks `$SIGN_IDENTITY` first, then "SonyBridge Local Signing", then "Notchy Pro Local
+Signing". Without any of these it keeps the ad-hoc signature, and macOS asks for Bluetooth permission again after
+every install.
+
 ### Demo mode
 
 Click **Try the Demo**, or turn on the `-demo` argument in the scheme (Product › Scheme › Edit Scheme ›

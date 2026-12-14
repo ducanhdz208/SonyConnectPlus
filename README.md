@@ -158,7 +158,15 @@ first time (`brew trust AmitRajput-Dev/tap`).
 <details>
 <summary><b>macOS (native SwiftUI app)</b></summary>
 
-Requires **Xcode 14+**.
+**New Swift app (Liquid Glass, macOS 26+, Xcode 26+):**
+
+```sh
+open App/SonyBridge.xcodeproj
+```
+
+Then ⌘R. See [App/README.md](App/README.md) for demo mode and tests.
+
+**Previous app (C++ core, Xcode 14+):**
 
 ```sh
 git clone --recurse-submodules https://github.com/AmitRajput-Dev/SonyBridge.git

@@ -101,7 +101,7 @@ struct SettingToggle: View {
                 Text(subtitle).font(.system(size: 11)).foregroundStyle(.secondary)
             }
             Spacer(minLength: 0)
-            Toggle(title, isOn: Binding(get: { isOn }, set: action))
+            Toggle(title, isOn: Binding(get: { isOn }, set: { action($0) }))
                 .toggleStyle(.switch)
                 .labelsHidden()
         }

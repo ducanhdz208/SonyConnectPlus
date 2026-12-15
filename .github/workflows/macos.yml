@@ -4,12 +4,19 @@ on:
   push:
   pull_request:
 
+# A newer push to the same branch replaces the run still waiting for a runner.
+concurrency:
+  group: macos-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
-    # Liquid Glass needs the macOS 26 SDK (Xcode 26 or later).
-    runs-on: macos-26
+    # Liquid Glass needs the macOS 26 SDK (Xcode 26 or later). The Intel image has the same
+    # Xcode as the arm64 one, and arm64 jobs kept timing out in the queue before a runner took them.
+    runs-on: macos-26-intel
+    timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Xcode version
         run: xcodebuild -version

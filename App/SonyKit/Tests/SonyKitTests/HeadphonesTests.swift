@@ -89,6 +89,12 @@ struct V1Tests {
         await #expect(throws: SonyError.self) { try await xm4.setMultipoint(true) }
         #expect(!device.sentPayloads.contains { [0xd0, 0xd6, 0xd8, 0x98].contains($0.first) })
     }
+
+    @Test func powersOffWithTheV1Command() async throws {
+        let (xm4, device) = await headset("WH-1000XM4", .v1, responder: Self.responder)
+        try await xm4.powerOff()
+        #expect(device.sentPayloads.last == [0x22, 0x00, 0x01])
+    }
 }
 
 @Suite("v2 headsets")
@@ -182,6 +188,23 @@ struct V2Tests {
         await #expect(throws: SonyError.notConfirmed("The equalizer")) { try await xm5.setEqualizerPreset(.bright) }
         await #expect(throws: SonyError.notConfirmed("Auto power-off")) { try await xm5.setAutoPowerOff(.off) }
         #expect(!device.sentPayloads.contains { [0xf8, 0x58, 0x28].contains($0.first) })
+    }
+
+    @Test func powersOffWithTheV2Command() async throws {
+        let (xm5, device) = await headset("WH-1000XM5", .v2) { _, _ in nil }
+        try await xm5.powerOff()
+        #expect(device.sentPayloads.last == [0x24, 0x03, 0x01])
+    }
+
+    @Test func powerOffSucceedsWhenTheLinkDropsBeforeTheAck() async throws {
+        let transport = ScriptedTransport { _, _ in nil }
+        let session = Session(transport: transport, frameTimeout: .milliseconds(60))
+        await session.start()
+        let xm5 = SonyHeadphones(session: session, protocolVersion: .v2, modelName: "WH-1000XM5")
+        await transport.close()
+        await session.waitUntilClosed()
+        // Already gone: nothing is sent, but powering off a headset that's off isn't an error.
+        try await xm5.powerOff()
     }
 }
 

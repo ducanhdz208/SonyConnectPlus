@@ -388,6 +388,19 @@ public actor SonyHeadphones {
         }
     }
 
+    /// Turns the headset off, as the phone app's Power Off does. The headset may drop the link before its ACK
+    /// arrives, so a timeout or disconnect after the write went out still means it worked.
+    public func powerOff() async throws {
+        try await serialized {
+            let command: [UInt8] = isV1 ? [V1.powerOff, 0x00, 0x01] : [V2.powerSet, V2.powerTypeOff, V2.powerOffByUser]
+            do {
+                try await session.send(command)
+            } catch SonyError.timedOut, SonyError.noAcknowledgement, SonyError.disconnected {
+                // Sent; the headset went away before acknowledging.
+            }
+        }
+    }
+
     // MARK: - Multipoint (v2 only)
 
     /// Reads the paired-device list, the playback pin and the "Connect to 2 devices" setting. GETs only, and

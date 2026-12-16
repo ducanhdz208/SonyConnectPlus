@@ -38,6 +38,9 @@ enum V1 {
     static let buttonModeSet: UInt8 = 0xf8
     static let subAutoPowerOff: UInt8 = 0x04
     static let subSpeakToChat: UInt8 = 0x05
+    /// 22 00 01 turns the headset off (GadgetBridge's SonyProtocolImplV1.powerOff). Shares its byte with v2's
+    /// battery inquiry.
+    static let powerOff: UInt8 = 0x22
     /// v1's byte for the manual EQ preset (v2 uses 0xa0).
     static let manualEQ: UInt8 = 0xff
 }
@@ -80,6 +83,11 @@ enum V2 {
     static let autoPowerOffGet: UInt8 = 0x26
     static let autoPowerOffRet: UInt8 = 0x27
     static let autoPowerOffSet: UInt8 = 0x28
+    /// POWER_SET_STATUS: 24 03 01 turns the headset off (type 03 = power off, value 01 = user power off).
+    /// From GadgetBridge's SonyProtocolImplV2.powerOff; the headset ACKs and drops the link.
+    static let powerSet: UInt8 = 0x24
+    static let powerTypeOff: UInt8 = 0x03
+    static let powerOffByUser: UInt8 = 0x01
 
     static let buttonModeGet: UInt8 = 0xf6
     static let buttonModeRet: UInt8 = 0xf7

@@ -232,6 +232,22 @@ final class HeadphonesStore {
         Task { await session?.close() }
     }
 
+    /// Turns the headset off, like the phone app's Power Off, and drops the connection without reporting it as
+    /// lost.
+    func powerOff() {
+        guard let headphones, let session else { return }
+        errorMessage = nil
+        reset()
+        Task {
+            do {
+                try await headphones.powerOff()
+            } catch {
+                errorMessage = error.localizedDescription
+            }
+            await session.close()
+        }
+    }
+
     private func linkLost() {
         guard isConnected else { return }
         reset()

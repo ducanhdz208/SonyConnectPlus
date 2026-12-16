@@ -5,6 +5,7 @@ import SonyKit
 struct MainView: View {
     @Environment(HeadphonesStore.self) private var store
     @State private var showInfo = false
+    @State private var confirmPowerOff = false
 
     var body: some View {
         ZStack {
@@ -35,13 +36,11 @@ struct MainView: View {
                     .help("Device info")
                     .popover(isPresented: $showInfo, arrowEdge: .bottom) { InfoPopover() }
 
-                    Button(action: store.disconnect) {
-                        Label("Disconnect", systemImage: "power")
-                    }
-                    .help("Disconnect")
+                    PowerToolbarButtons(confirmPowerOff: $confirmPowerOff)
                 }
             }
         }
+        .powerOffConfirmation(isPresented: $confirmPowerOff, deviceName: store.deviceName, action: store.powerOff)
     }
 }
 

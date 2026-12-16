@@ -57,6 +57,7 @@ core or bridge. The cross-platform C++ version (macOS, Windows, Linux) lives on 
 - 🖼️ **Device hero image** — your model, in its own colour (read from the headset, or picked by hand)
 - 🔄 **Live button sync** — changes made on the headset reflect in the app
 - 🔌 **Auto-connect** to your already-paired Sony headset
+- ⏻ **Power off** — turn the headphones off from the window or the menu bar, like the phone app
 - 🍫 **Menu-bar quick controls** — click the menu-bar icon for mode, ambient level, Focus on Voice, EQ preset, battery and playback pinning without opening the window
 - ↔️ **Resizable window** — a tall single column by default; widen it past 760pt for a two-column layout
 - 📱 **Multipoint** — see which devices are connected, switch playback between them, pin playback to this Mac, and turn "Connect to 2 devices" on or off

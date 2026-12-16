@@ -28,7 +28,7 @@ struct QuickControlsView: View {
     }
 
     @ViewBuilder private var connected: some View {
-        HStack(spacing: 12) {
+        HStack(alignment: .top, spacing: 12) {
             ProductImage(deviceName: store.deviceName, finish: store.finish, size: 52)
             VStack(alignment: .leading, spacing: 6) {
                 Text(store.deviceName)
@@ -36,6 +36,9 @@ struct QuickControlsView: View {
                     .lineLimit(1)
                 StatusChips(compact: true)
             }
+            .layoutPriority(1)
+            Spacer(minLength: 0)
+            PanelPowerButton()
         }
 
         ModeSwitcher(compact: true)

@@ -221,7 +221,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.sonybridge.mac;
 				PRODUCT_MODULE_NAME = SonyBridge;
 				PRODUCT_NAME = "Sony Connect+";
@@ -254,7 +254,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.sonybridge.mac;
 				PRODUCT_MODULE_NAME = SonyBridge;
 				PRODUCT_NAME = "Sony Connect+";

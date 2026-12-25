@@ -82,7 +82,17 @@ core or bridge. The cross-platform C++ version (macOS, Windows, Linux) lives on 
 
 ## 📥 Install
 
-Sony Connect+ is built from source: it needs **macOS 26 or later** and **Xcode 26 or later**.
+Sony Connect+ needs **macOS 26 or later** and runs on Apple Silicon and Intel.
+
+### Download
+
+1. Download [**SonyConnectPlus.zip**](https://github.com/ducanhdz208/SonyConnectPlus/releases/latest/download/SonyConnectPlus.zip), unzip it and move **Sony Connect+** to Applications.
+2. Open it. The app isn't notarized by Apple, so macOS blocks it the first time: go to **System Settings › Privacy & Security**, scroll down and click **Open Anyway**.
+3. Allow Bluetooth when macOS asks.
+
+### Build from source
+
+This needs **Xcode 26 or later**.
 
 ```sh
 git clone https://github.com/ducanhdz208/SonyConnectPlus.git

@@ -154,9 +154,9 @@ Protocol byte layouts were cross-referenced against
 Contributions are very welcome — especially **device reports** and **testing on real hardware**.
 Start with **[CONTRIBUTING.md](CONTRIBUTING.md)** (build, tests, and the one protocol rule that matters).
 
-- 🎧 **Have Sony headphones?** File a [device report](https://github.com/AmitRajput-Dev/SonyBridge/issues/new?template=device_report.yml): which features work on your model and firmware.
-- 🐛 **Found a bug?** Use the [bug report](https://github.com/AmitRajput-Dev/SonyBridge/issues/new?template=bug_report.yml) form.
-- 🌱 **First contribution?** Pick a [`good first issue`](https://github.com/AmitRajput-Dev/SonyBridge/labels/good%20first%20issue) or [`help wanted`](https://github.com/AmitRajput-Dev/SonyBridge/labels/help%20wanted) issue.
+- 🎧 **Have Sony headphones?** File a [device report](https://github.com/ducanhdz208/SonyConnectPlus/issues/new?template=device_report.yml): which features work on your model and firmware.
+- 🐛 **Found a bug?** Use the [bug report](https://github.com/ducanhdz208/SonyConnectPlus/issues/new?template=bug_report.yml) form.
+- 🌱 **First contribution?** Pick a [`good first issue`](https://github.com/ducanhdz208/SonyConnectPlus/labels/good%20first%20issue) or [`help wanted`](https://github.com/ducanhdz208/SonyConnectPlus/labels/help%20wanted) issue.
 - 🔧 **Code?** Fork, branch, and open a PR. CI runs the protocol tests and builds the app on every push and PR.
 
 ## 🙏 Credits

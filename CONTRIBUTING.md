@@ -5,15 +5,15 @@ valuable contributions come from people with real hardware: **device reports, fi
 testing**. Code, docs and packaging help is just as welcome.
 
 New here? Look for issues labelled
-[`good first issue`](https://github.com/AmitRajput-Dev/SonyBridge/labels/good%20first%20issue) or
-[`help wanted`](https://github.com/AmitRajput-Dev/SonyBridge/labels/help%20wanted), and comment that you're
+[`good first issue`](https://github.com/ducanhdz208/SonyConnectPlus/labels/good%20first%20issue) or
+[`help wanted`](https://github.com/ducanhdz208/SonyConnectPlus/labels/help%20wanted), and comment that you're
 taking one so nobody duplicates the work.
 
 ## Ways to help
 
-- **Report your headphones.** Open a [device report](https://github.com/AmitRajput-Dev/SonyBridge/issues/new?template=device_report.yml)
+- **Report your headphones.** Open a [device report](https://github.com/ducanhdz208/SonyConnectPlus/issues/new?template=device_report.yml)
   saying which features work on your model and firmware. This is how the supported-devices table gets filled in.
-- **Report a bug** with the [bug template](https://github.com/AmitRajput-Dev/SonyBridge/issues/new?template=bug_report.yml).
+- **Report a bug** with the [bug template](https://github.com/ducanhdz208/SonyConnectPlus/issues/new?template=bug_report.yml).
 - **Fix or add support for your model.** Most model quirks are a few bytes in `App/SonyKit/Sources/SonyKit/Headphones.swift`.
 - **Docs and packaging**: troubleshooting notes, release packaging.
 

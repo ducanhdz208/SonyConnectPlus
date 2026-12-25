@@ -1,5 +1,5 @@
 name: Device report
-description: Tell us how SonyBridge works with your Sony headphones.
+description: Tell us how Sony Connect+ works with your Sony headphones.
 title: "[Device] <model>"
 labels: ["device report"]
 body:
@@ -18,12 +18,12 @@ body:
     id: firmware
     attributes:
       label: Firmware version
-      description: Shown in SonyBridge's ⋯ menu, or in Sony's app.
+      description: Shown under the info button in Sony Connect+, or in Sony's app.
   - type: input
     id: platform
     attributes:
-      label: OS and SonyBridge version
-      placeholder: e.g. macOS 27.1, SonyBridge 1.0 (built from source)
+      label: macOS and Sony Connect+ version
+      placeholder: e.g. macOS 27.1, Sony Connect+ 1.0.0 (downloaded, or built from source)
     validations:
       required: true
   - type: checkboxes

@@ -66,6 +66,11 @@ final class HeadphonesStore {
         didSet { UserDefaults.standard.set(keepSpeakToChatOff, forKey: "KeepSpeakToChatOffOnConnect") }
     }
 
+    // Whether anything on screen shows the headset's state. Not observed: toggling it redraws nothing.
+    @ObservationIgnored private var isMainWindowVisible = false
+    @ObservationIgnored private var isQuickControlsVisible = false
+    private var isUIVisible: Bool { isMainWindowVisible || isQuickControlsVisible }
+
     private var headphones: SonyHeadphones?
     private var session: Session?
     private var simulated: SimulatedXM5?
@@ -182,6 +187,29 @@ final class HeadphonesStore {
     /// In demo mode, acts like pressing the headset's own noise button.
     func simulateNoiseButton() {
         simulated?.pressNoiseButton()
+        if let headphones { Task { await refreshAmbient(headphones) } }
+    }
+
+    // MARK: - Visibility
+
+    func setMainWindowVisible(_ visible: Bool) {
+        guard isMainWindowVisible != visible else { return }
+        let wasVisible = isUIVisible
+        isMainWindowVisible = visible
+        handleVisibilityChange(wasVisible: wasVisible)
+    }
+
+    func setQuickControlsVisible(_ visible: Bool) {
+        guard isQuickControlsVisible != visible else { return }
+        let wasVisible = isUIVisible
+        isQuickControlsVisible = visible
+        handleVisibilityChange(wasVisible: wasVisible)
+    }
+
+    private func handleVisibilityChange(wasVisible: Bool) {
+        let nowVisible = isUIVisible
+        guard nowVisible != wasVisible, isConnected else { return }
+        startPolling(refreshImmediately: nowVisible)
     }
 
     private func start(transport: any Transport, version: ProtocolVersion, name: String, address: String,
@@ -286,24 +314,52 @@ final class HeadphonesStore {
 
     /// Keeps the app in step with the headset's own buttons: ambient/NC every 2 s, battery every 30 s (it costs
     /// up to three inquiries on earbuds), and which device has playback every 10 s.
-    private func startPolling() {
+    private func startPolling(refreshImmediately: Bool = false) {
         pollTask?.cancel()
         pollTask = Task { [weak self] in
+            if refreshImmediately {
+                guard let self, let headphones = self.headphones else { return }
+                await self.refreshAmbient(headphones)
+                await self.refreshBattery(headphones)
+                await self.refreshMultipointIfIdle(headphones)
+            }
             var tick = 0
             while !Task.isCancelled {
-                try? await Task.sleep(for: .seconds(2))
+                let active = self?.isUIVisible ?? false
+                // Looser timers when idle let macOS coalesce wake-ups.
+                if active {
+                    try? await Task.sleep(for: .seconds(3), tolerance: .milliseconds(500))
+                } else {
+                    try? await Task.sleep(for: .seconds(15), tolerance: .seconds(3))
+                }
                 guard let self, let headphones = self.headphones, !Task.isCancelled else { return }
                 tick += 1
-                await self.refreshAmbient(headphones)
-                // v2 only: on v1 the battery opcode family is risky to poll blindly.
-                if tick % 15 == 0, self.protocolVersion == .v2, let battery = try? await headphones.readBattery() {
-                    self.battery = battery
-                }
-                if tick % 5 == 0, self.multipoint.devices != nil, !self.multipointBusy, !self.refreshingMultipoint {
-                    self.multipoint = await headphones.readMultipoint()
+                if active {
+                    await self.refreshAmbient(headphones)
+                    if tick % 20 == 0 { await self.refreshBattery(headphones) }
+                    if tick % 4 == 0 { await self.refreshMultipointIfIdle(headphones) }
+                } else {
+                    // Menu bar only: nothing shows the noise mode, but the icon follows the playback device.
+                    if tick % 8 == 0 { await self.refreshBattery(headphones) }
+                    await self.refreshMultipointIfIdle(headphones)
                 }
             }
         }
+    }
+
+    /// v2 only: on v1 the battery opcode family is risky to poll blindly.
+    private func refreshBattery(_ headphones: SonyHeadphones) async {
+        guard protocolVersion == .v2, let next = try? await headphones.readBattery() else { return }
+        guard headphones === self.headphones, next != battery else { return }
+        battery = next
+    }
+
+    private func refreshMultipointIfIdle(_ headphones: SonyHeadphones) async {
+        guard multipoint.devices != nil, !multipointBusy, !refreshingMultipoint else { return }
+        let next = await headphones.readMultipoint()
+        // A write may have started while the read was out; its result is newer.
+        guard headphones === self.headphones, !multipointBusy, next != multipoint else { return }
+        multipoint = next
     }
 
     private func refreshAmbient(_ headphones: SonyHeadphones) async {
@@ -311,9 +367,10 @@ final class HeadphonesStore {
         guard let state = try? await headphones.readAmbient() else { return }
         // A change made while the read was out wins over what the headset said before it.
         guard generation == ambientGeneration, !ambientInFlight, headphones === self.headphones else { return }
-        mode = state.mode
-        if state.level > 0 { level = state.level }
-        focusOnVoice = state.focusOnVoice
+        // Assigning an equal value still wakes every view that reads it, so only real changes are written.
+        if mode != state.mode { mode = state.mode }
+        if state.level > 0, level != state.level { level = state.level }
+        if focusOnVoice != state.focusOnVoice { focusOnVoice = state.focusOnVoice }
     }
 
     // MARK: - Noise control

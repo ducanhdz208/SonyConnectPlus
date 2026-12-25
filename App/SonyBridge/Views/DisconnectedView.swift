@@ -4,7 +4,6 @@ import SonyKit
 /// Before a connection: a glass orb, the connect button, and the paired devices when none was picked for you.
 struct DisconnectedView: View {
     @Environment(HeadphonesStore.self) private var store
-    @State private var breathing = false
 
     var body: some View {
         ScrollView {
@@ -58,7 +57,6 @@ struct DisconnectedView: View {
             .containerRelativeFrame(.vertical) { height, _ in height }
         }
         .scrollIndicators(.never)
-        .onAppear { breathing = true }
     }
 
     private var title: String {
@@ -70,11 +68,10 @@ struct DisconnectedView: View {
         Image(systemName: "headphones")
             .font(.system(size: 64, weight: .light))
             .foregroundStyle(.primary.opacity(0.85))
+            // Only pulses while connecting; a glass view never animates its geometry, so idle costs nothing.
+            .symbolEffect(.pulse, options: .repeating, isActive: store.isConnecting)
             .frame(width: 170, height: 170)
             .glassEffect(.regular.interactive(), in: Circle())
-            .scaleEffect(breathing ? 1.0 : 0.94)
-            .animation(store.isConnecting ? .easeInOut(duration: 0.9).repeatForever() : .easeInOut(duration: 3).repeatForever(),
-                       value: breathing)
     }
 
     private var chooser: some View {

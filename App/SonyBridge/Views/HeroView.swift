@@ -8,11 +8,13 @@ struct HeroView: View {
     var body: some View {
         VStack(spacing: 14) {
             ZStack {
+                // A radial fade instead of a live blur: same glow, no offscreen blur pass.
                 Circle()
-                    .fill(store.mode.accent.gradient)
-                    .frame(width: 170, height: 170)
-                    .blur(radius: 60)
-                    .opacity(0.65)
+                    .fill(RadialGradient(
+                        colors: [store.mode.accent.opacity(0.55), store.mode.accent.opacity(0.20), .clear],
+                        center: .center, startRadius: 10, endRadius: 135))
+                    .frame(width: 270, height: 270)
+                    .allowsHitTesting(false)
                 ProductImage(deviceName: store.deviceName, finish: store.finish, size: 210)
                     .shadow(color: .black.opacity(0.25), radius: 18, y: 12)
             }

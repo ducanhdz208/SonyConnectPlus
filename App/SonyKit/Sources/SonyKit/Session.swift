@@ -83,7 +83,7 @@ public actor Session {
     private let gate = SerialGate()
     private var decoder = FrameDecoder()
     private var inbox: [Message] = []
-    private var waiter: (id: UInt64, continuation: CheckedContinuation<Message, any Error>)?
+    private var waiter: (id: UInt64, continuation: CheckedContinuation<Message, any Error>, timeoutTask: Task<Void, Never>)?
     private var nextWaiterID: UInt64 = 0
     private var sequence: UInt8 = 0
     private var isClosed = false
@@ -184,6 +184,7 @@ public actor Session {
     private func deliver(_ message: Message) {
         if let waiter {
             self.waiter = nil
+            waiter.timeoutTask.cancel()
             waiter.continuation.resume(returning: message)
         } else {
             inbox.append(message)
@@ -199,11 +200,12 @@ public actor Session {
         let id = nextWaiterID
         let timeout = frameTimeout
         return try await withCheckedThrowingContinuation { continuation in
-            waiter = (id, continuation)
-            Task { [weak self] in
+            let timeoutTask = Task { [weak self] in
                 try? await Task.sleep(for: timeout)
+                guard !Task.isCancelled else { return }
                 await self?.expire(id)
             }
+            waiter = (id, continuation, timeoutTask)
         }
     }
 
@@ -219,6 +221,7 @@ public actor Session {
         pump?.cancel()
         if let waiter {
             self.waiter = nil
+            waiter.timeoutTask.cancel()
             waiter.continuation.resume(throwing: SonyError.disconnected)
         }
         for continuation in closeWaiters { continuation.resume() }

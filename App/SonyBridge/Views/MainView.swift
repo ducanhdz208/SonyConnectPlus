@@ -1,5 +1,56 @@
+import AppKit
 import SwiftUI
 import SonyKit
+
+/// Reports whether the hosting window is actually on screen: not closed, minimised, or fully covered.
+private struct WindowVisibilityObserver: NSViewRepresentable {
+    let onChange: (Bool) -> Void
+
+    func makeNSView(context: Context) -> ObserverView { ObserverView() }
+
+    func updateNSView(_ view: ObserverView, context: Context) { view.onChange = onChange }
+
+    final class ObserverView: NSView {
+        var onChange: (Bool) -> Void = { _ in }
+        nonisolated(unsafe) private var observations: [NSObjectProtocol] = []
+        private var lastReported: Bool?
+
+        deinit { observations.forEach(NotificationCenter.default.removeObserver) }
+
+        override func viewDidMoveToWindow() {
+            super.viewDidMoveToWindow()
+            observations.forEach(NotificationCenter.default.removeObserver)
+            observations = []
+            guard let window else {
+                report(false)
+                return
+            }
+            let center = NotificationCenter.default
+            for name in [NSWindow.didChangeOcclusionStateNotification, NSWindow.didMiniaturizeNotification,
+                         NSWindow.didDeminiaturizeNotification] {
+                observations.append(center.addObserver(forName: name, object: window, queue: .main) { [weak self] _ in
+                    MainActor.assumeIsolated { self?.refresh() }
+                })
+            }
+            // The window still reports itself visible while it is closing.
+            observations.append(center.addObserver(forName: NSWindow.willCloseNotification, object: window, queue: .main) { [weak self] _ in
+                MainActor.assumeIsolated { self?.report(false) }
+            })
+            refresh()
+        }
+
+        private func refresh() {
+            guard let window else { return report(false) }
+            report(window.isVisible && !window.isMiniaturized && window.occlusionState.contains(.visible))
+        }
+
+        private func report(_ visible: Bool) {
+            guard lastReported != visible else { return }
+            lastReported = visible
+            onChange(visible)
+        }
+    }
+}
 
 /// The window: the colour field edge to edge, glass on top, and glass toolbar buttons floating over it.
 struct MainView: View {
@@ -21,6 +72,8 @@ struct MainView: View {
         }
         .animation(.smooth(duration: 0.4), value: store.isConnected)
         .animation(.snappy, value: store.errorMessage)
+        .background(WindowVisibilityObserver { store.setMainWindowVisible($0) })
+        .onDisappear { store.setMainWindowVisible(false) }
         .frame(minWidth: 380, minHeight: 560)
         .toolbar(removing: .title)
         .toolbarBackgroundVisibility(.hidden, for: .windowToolbar)

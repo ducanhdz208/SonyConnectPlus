@@ -25,6 +25,8 @@ struct QuickControlsView: View {
                 .opacity(0.55)
         }
         .animation(.snappy, value: store.mode)
+        .onAppear { store.setQuickControlsVisible(true) }
+        .onDisappear { store.setQuickControlsVisible(false) }
     }
 
     @ViewBuilder private var connected: some View {
@@ -175,8 +177,18 @@ struct MenuBarLabel: View {
         return "Playing on \(device.displayName)" + (store.multipoint.playbackPinned == true ? " (fixed)" : "")
     }
 
-    /// One template image, so the menu bar tints it like any other item.
+    /// One template image, so the menu bar tints it like any other item. Cached: the label re-evaluates often.
+    private static var iconCache: [String: NSImage] = [:]
+
     static func icon(base: String, accessory: String?) -> NSImage {
+        let key = "\(base)|\(accessory ?? "")"
+        if let cached = iconCache[key] { return cached }
+        let image = render(base: base, accessory: accessory)
+        iconCache[key] = image
+        return image
+    }
+
+    private static func render(base: String, accessory: String?) -> NSImage {
         let baseImage = NSImage(systemSymbolName: base, accessibilityDescription: "Sony Connect+")?
             .withSymbolConfiguration(.init(pointSize: 14, weight: .regular)) ?? NSImage()
         guard let accessory, let accessoryImage = NSImage(systemSymbolName: accessory, accessibilityDescription: nil)?

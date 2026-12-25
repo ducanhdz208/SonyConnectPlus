@@ -5,6 +5,7 @@ import SonyKit
 /// Multipoint: the devices the headset knows, which one has playback, and switching or fixing it.
 struct DevicesCard: View {
     @Environment(HeadphonesStore.self) private var store
+    @Environment(\.appearsActive) private var appearsActive
 
     static func isVisible(_ store: HeadphonesStore) -> Bool {
         store.protocolVersion == .v2 && (!store.multipointLoaded || store.multipoint.devices != nil || store.multipoint.playbackPinned != nil)
@@ -105,7 +106,7 @@ struct DevicesCard: View {
                 Image(systemName: "speaker.wave.2.fill")
                     .font(.system(size: 12))
                     .foregroundStyle(store.mode.accent)
-                    .symbolEffect(.variableColor.iterative, options: .repeat(.periodic(delay: 2)))
+                    .symbolEffect(.variableColor.iterative, options: .repeat(.periodic(delay: 2)), isActive: appearsActive)
             }
             if device.isConnected, store.multipoint.canSwitchPlayback {
                 Menu {

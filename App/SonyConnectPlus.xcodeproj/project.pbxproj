@@ -11,14 +11,14 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		5B0A00000000000000000201 /* SonyBridge.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SonyBridge.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		5B0A00000000000000000202 /* SonyBridge.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = SonyBridge.entitlements; sourceTree = "<group>"; };
+		5B0A00000000000000000201 /* SonyConnectPlus.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SonyConnectPlus.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		5B0A00000000000000000202 /* SonyConnectPlus.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = SonyConnectPlus.entitlements; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		5B0A00000000000000000301 /* SonyBridge */ = {
+		5B0A00000000000000000301 /* SonyConnectPlus */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			path = SonyBridge;
+			path = SonyConnectPlus;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -38,8 +38,8 @@
 		5B0A00000000000000000601 = {
 			isa = PBXGroup;
 			children = (
-				5B0A00000000000000000301 /* SonyBridge */,
-				5B0A00000000000000000202 /* SonyBridge.entitlements */,
+				5B0A00000000000000000301 /* SonyConnectPlus */,
+				5B0A00000000000000000202 /* SonyConnectPlus.entitlements */,
 				5B0A00000000000000000602 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -47,7 +47,7 @@
 		5B0A00000000000000000602 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				5B0A00000000000000000201 /* SonyBridge.app */,
+				5B0A00000000000000000201 /* SonyConnectPlus.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -55,9 +55,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		5B0A00000000000000000701 /* SonyBridge */ = {
+		5B0A00000000000000000701 /* SonyConnectPlus */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 5B0A00000000000000000902 /* Build configuration list for PBXNativeTarget "SonyBridge" */;
+			buildConfigurationList = 5B0A00000000000000000902 /* Build configuration list for PBXNativeTarget "SonyConnectPlus" */;
 			buildPhases = (
 				5B0A00000000000000000502 /* Sources */,
 				5B0A00000000000000000501 /* Frameworks */,
@@ -68,14 +68,14 @@
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
-				5B0A00000000000000000301 /* SonyBridge */,
+				5B0A00000000000000000301 /* SonyConnectPlus */,
 			);
-			name = SonyBridge;
+			name = SonyConnectPlus;
 			packageProductDependencies = (
 				5B0A00000000000000000401 /* SonyKit */,
 			);
-			productName = SonyBridge;
-			productReference = 5B0A00000000000000000201 /* SonyBridge.app */;
+			productName = SonyConnectPlus;
+			productReference = 5B0A00000000000000000201 /* SonyConnectPlus.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -93,7 +93,7 @@
 					};
 				};
 			};
-			buildConfigurationList = 5B0A00000000000000000901 /* Build configuration list for PBXProject "SonyBridge" */;
+			buildConfigurationList = 5B0A00000000000000000901 /* Build configuration list for PBXProject "SonyConnectPlus" */;
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -110,7 +110,7 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				5B0A00000000000000000701 /* SonyBridge */,
+				5B0A00000000000000000701 /* SonyConnectPlus */,
 			);
 		};
 /* End PBXProject section */
@@ -204,7 +204,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CODE_SIGN_ENTITLEMENTS = SonyBridge.entitlements;
+				CODE_SIGN_ENTITLEMENTS = SonyConnectPlus.entitlements;
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Manual;
 				COMBINE_HIDPI_IMAGES = YES;
@@ -223,7 +223,7 @@
 				);
 				MARKETING_VERSION = 1.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.sonybridge.mac;
-				PRODUCT_MODULE_NAME = SonyBridge;
+				PRODUCT_MODULE_NAME = SonyConnectPlus;
 				PRODUCT_NAME = "Sony Connect+";
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
@@ -237,7 +237,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CODE_SIGN_ENTITLEMENTS = SonyBridge.entitlements;
+				CODE_SIGN_ENTITLEMENTS = SonyConnectPlus.entitlements;
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Manual;
 				COMBINE_HIDPI_IMAGES = YES;
@@ -256,7 +256,7 @@
 				);
 				MARKETING_VERSION = 1.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.sonybridge.mac;
-				PRODUCT_MODULE_NAME = SonyBridge;
+				PRODUCT_MODULE_NAME = SonyConnectPlus;
 				PRODUCT_NAME = "Sony Connect+";
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
@@ -269,7 +269,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		5B0A00000000000000000901 /* Build configuration list for PBXProject "SonyBridge" */ = {
+		5B0A00000000000000000901 /* Build configuration list for PBXProject "SonyConnectPlus" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				5B0A00000000000000000A01 /* Debug */,
@@ -278,7 +278,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		5B0A00000000000000000902 /* Build configuration list for PBXNativeTarget "SonyBridge" */ = {
+		5B0A00000000000000000902 /* Build configuration list for PBXNativeTarget "SonyConnectPlus" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				5B0A00000000000000000A03 /* Debug */,

@@ -9,13 +9,13 @@ Xcode 26 or later. The cross-platform C++ client it was ported from is in the
 | Folder | What it is |
 |---|---|
 | `SonyKit/` | Swift package: the Sony protocol (both generations), the Bluetooth RFCOMM link, and a simulated WH-1000XM5. No UI. |
-| `SonyBridge/` | The app: SwiftUI window and menu-bar panel. Xcode picks up every file in this folder automatically. |
-| `SonyBridge.xcodeproj` | Opens the app. SonyKit is a local package dependency. |
+| `SonyConnectPlus/` | The app: SwiftUI window and menu-bar panel. Xcode picks up every file in this folder automatically. |
+| `SonyConnectPlus.xcodeproj` | Opens the app. SonyKit is a local package dependency. |
 
 ## Run
 
 ```sh
-open App/SonyBridge.xcodeproj
+open App/SonyConnectPlus.xcodeproj
 ```
 
 Then press ⌘R. On the first connection, macOS asks for Bluetooth permission.
@@ -31,7 +31,7 @@ App/install.sh
 This builds a Release app, signs it, puts it in `/Applications/Sony Connect+.app` and opens it.
 
 It signs with a local identity from your login keychain when one exists, so macOS keeps the Bluetooth permission
-across reinstalls. It checks `$SIGN_IDENTITY` first, then "SonyBridge Local Signing", then "Notchy Pro Local
+across reinstalls. It checks `$SIGN_IDENTITY` first, then "SonyConnectPlus Local Signing", then "Notchy Pro Local
 Signing". Without any of these it keeps the ad-hoc signature, and macOS asks for Bluetooth permission again after
 every install.
 
@@ -53,7 +53,7 @@ Debug builds also accept these arguments, which help with taking screenshots:
 
 ## Product images
 
-Each model has an image in `SonyBridge/Assets.xcassets`, named after the model ("wh-1000xm5"). Other colours
+Each model has an image in `SonyConnectPlus/Assets.xcassets`, named after the model ("wh-1000xm5"). Other colours
 of the same model add a suffix: `-silver`, `-blue` or `-pink`.
 
 - **Choosing the image:** on v2 headsets the app asks the headset for its colour (`04 03`) and picks the matching

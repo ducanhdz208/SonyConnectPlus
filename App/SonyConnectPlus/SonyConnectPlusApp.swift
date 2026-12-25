@@ -3,7 +3,7 @@ import SwiftUI
 import SonyKit
 
 @main
-struct SonyBridgeApp: App {
+struct SonyConnectPlusApp: App {
     @State private var store = HeadphonesStore()
     @State private var launched = false
 
@@ -37,7 +37,7 @@ struct SonyBridgeApp: App {
         .menuBarExtraStyle(.window)
     }
 
-    /// On launch: the demo if asked for (`-demo` or SONYBRIDGE_DEMO=1), else a Sony headset that's already
+    /// On launch: the demo if asked for (`-demo` or SONYCONNECTPLUS_DEMO=1), else a Sony headset that's already
     /// connected. Nothing is picked for you when none is.
     private func autoConnect() {
         guard !launched else { return }
@@ -49,7 +49,7 @@ struct SonyBridgeApp: App {
             return
         }
         #endif
-        if arguments.contains("-demo") || ProcessInfo.processInfo.environment["SONYBRIDGE_DEMO"] == "1" {
+        if arguments.contains("-demo") || ProcessInfo.processInfo.environment["SONYCONNECTPLUS_DEMO"] == "1" {
             #if DEBUG
             applyDebugWindowSize(arguments)
             let states = value(after: "-demoState", in: arguments)?.split(separator: ",").map(String.init) ?? []

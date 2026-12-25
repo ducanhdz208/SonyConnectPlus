@@ -122,7 +122,7 @@ The script builds a Release app, signs it, installs it to `/Applications/Sony Co
 ## 🚀 Build from source
 
 ```sh
-open App/SonyBridge.xcodeproj
+open App/SonyConnectPlus.xcodeproj
 ```
 
 Then ⌘R. The protocol lives in a Swift package with its own tests:

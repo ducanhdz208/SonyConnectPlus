@@ -1,6 +1,6 @@
-# Contributing to SonyBridge
+# Contributing to Sony Connect+
 
-Thanks for helping! SonyBridge talks to Sony headphones with a reverse-engineered protocol, so the most
+Thanks for helping! Sony Connect+ talks to Sony headphones with a reverse-engineered protocol, so the most
 valuable contributions come from people with real hardware: **device reports, fixes for your model, and
 testing**. Code, docs and packaging help is just as welcome.
 
@@ -21,7 +21,7 @@ taking one so nobody duplicates the work.
 
 You need macOS 26 or later and Xcode 26 or later.
 
-- **The app:** open `App/SonyBridge.xcodeproj` in Xcode and run. The **Try the Demo** button (or the `-demo`
+- **The app:** open `App/SonyConnectPlus.xcodeproj` in Xcode and run. The **Try the Demo** button (or the `-demo`
   launch argument) runs it against a simulated WH-1000XM5, so UI work doesn't need headphones.
 - **Install your build:** `App/install.sh` builds a Release copy, signs it and puts it in `/Applications`.
 
@@ -31,7 +31,7 @@ You need macOS 26 or later and Xcode 26 or later.
 |------|------------------|
 | `App/SonyKit/Sources/SonyKit/` | Swift package: framing (`Frame.swift`), command exchange (`Session.swift`), every headset read and write (`Headphones.swift`), the RFCOMM link (`Bluetooth.swift`) and the simulated headset (`Simulator.swift`) |
 | `App/SonyKit/Tests/` | Offline protocol tests and golden fixtures (no headphones needed) |
-| `App/SonyBridge/` | The SwiftUI app: window, menu-bar panel, Liquid Glass views |
+| `App/SonyConnectPlus/` | The SwiftUI app: window, menu-bar panel, Liquid Glass views |
 
 ## Tests
 

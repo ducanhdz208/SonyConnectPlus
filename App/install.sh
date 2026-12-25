@@ -3,7 +3,7 @@
 #
 # Signing: with a stable identity in the login keychain, macOS keeps the app's Bluetooth permission across
 # reinstalls; with Xcode's ad-hoc signature every build counts as a new app and asks again. The first of these
-# that exists is used: $SIGN_IDENTITY, "SonyBridge Local Signing", "Notchy Pro Local Signing". A self-signed
+# that exists is used: $SIGN_IDENTITY, "SonyConnectPlus Local Signing", "Notchy Pro Local Signing". A self-signed
 # certificate is fine (codesign accepts it even though macOS marks it untrusted).
 set -euo pipefail
 
@@ -11,18 +11,18 @@ cd "$(dirname "$0")"
 export DEVELOPER_DIR="${DEVELOPER_DIR:-/Applications/Xcode.app/Contents/Developer}"
 BUNDLE_ID="com.sonybridge.mac"
 # Build outside the repo: keeps it out of git, and some sandboxes can't lock the build database in place.
-BUILD_DIR="${BUILD_DIR:-${TMPDIR:-/tmp}/SonyBridge-build}"
+BUILD_DIR="${BUILD_DIR:-${TMPDIR:-/tmp}/SonyConnectPlus-build}"
 APP="$BUILD_DIR/Build/Products/Release/Sony Connect+.app"
 TARGET="/Applications/Sony Connect+.app"
 # Before the rename to Sony Connect+ the app was installed as SonyBridge.app.
 OLD_TARGET="/Applications/SonyBridge.app"
 
 echo "Building…"
-xcodebuild -project SonyBridge.xcodeproj -scheme SonyBridge -configuration Release -derivedDataPath "$BUILD_DIR" \
+xcodebuild -project SonyConnectPlus.xcodeproj -scheme SonyConnectPlus -configuration Release -derivedDataPath "$BUILD_DIR" \
   -destination "platform=macOS,arch=$(uname -m)" -quiet build
 
 identity=""
-for candidate in "${SIGN_IDENTITY:-}" "SonyBridge Local Signing" "Notchy Pro Local Signing"; do
+for candidate in "${SIGN_IDENTITY:-}" "SonyConnectPlus Local Signing" "Notchy Pro Local Signing"; do
   if [[ -n "$candidate" ]] && security find-identity -p codesigning | grep -q "\"$candidate\""; then
     identity="$candidate"
     break

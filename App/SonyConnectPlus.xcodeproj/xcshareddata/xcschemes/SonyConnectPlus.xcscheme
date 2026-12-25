@@ -16,8 +16,8 @@
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "5B0A00000000000000000701"
                BuildableName = "Sony Connect+.app"
-               BlueprintName = "SonyBridge"
-               ReferencedContainer = "container:SonyBridge.xcodeproj">
+               BlueprintName = "SonyConnectPlus"
+               ReferencedContainer = "container:SonyConnectPlus.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -56,8 +56,8 @@
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "5B0A00000000000000000701"
             BuildableName = "Sony Connect+.app"
-            BlueprintName = "SonyBridge"
-            ReferencedContainer = "container:SonyBridge.xcodeproj">
+            BlueprintName = "SonyConnectPlus"
+            ReferencedContainer = "container:SonyConnectPlus.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
       <CommandLineArguments>
@@ -79,8 +79,8 @@
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "5B0A00000000000000000701"
             BuildableName = "Sony Connect+.app"
-            BlueprintName = "SonyBridge"
-            ReferencedContainer = "container:SonyBridge.xcodeproj">
+            BlueprintName = "SonyConnectPlus"
+            ReferencedContainer = "container:SonyConnectPlus.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>
